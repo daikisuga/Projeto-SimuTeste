@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Lista de Documentações{% endblock %}
+
+{% block content %}
+    {% if documentos %}
+        <div class="list-group">
+            {% for item in documentos %}
+                <div class="list-group-item mb-3">
+                    <h4>📘 {{ item.titulo }}</h4>
+                    <div>
+                        {% if item.video %}
+                            🎥 <a href="{{ item.video }}" target="_blank" class="btn btn-sm btn-outline-secondary">Ver Vídeo</a>
+                        {% endif %}
+                        {% if item.pdf %}
+                            📄 <a href="{{ item.pdf }}" target="_blank" class="btn btn-sm btn-outline-secondary">Ver PDF</a>
+                        {% endif %}
+                    </div>
+                    {% if item.descricao %}
+                        <div class="mt-3">
+                            <h6>📝 Descrição:</h6>
+                            <p>{{ item.descricao }}</p>
+                        </div>
+                    {% endif %}
+
+                    <div class="mt-3">
+                        <a class="btn btn-sm btn-warning" href="{{ url_for('upload_bp.edit', id=item['id']) }}">✏️ Editar</a>
+                    
+                        <form action="{{ url_for('upload_bp.delete', id=item['id']) }}" method="POST" style="display:inline;">
+                            <button class="btn btn-sm btn-danger" type="submit" onclick="return confirm('Tem certeza que deseja excluir?')">
+                                ❌ Deletar
+                            </button>
+                        </form>
+                    </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">Nenhuma documentação cadastrada ainda.</div>
+    {% endif %}
+{% endblock %}

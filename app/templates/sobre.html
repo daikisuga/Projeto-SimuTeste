@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}❓Sobre{% endblock %}
+
+{% block content %}
+<h2>❓Sobre</h2>
+<div class="container py-4">
+    <div class="row">
+
+        <div class="col-md-12">
+            <div>
+                <p class="fs-5 text-justify">
+                    Esta página é uma ferramenta que facilita a captura de emoções e expressões faciais através da webcam,
+                    visando a criação de datasets para reconhecimento facial e análise de emoções em jogos digitais.
+                    A ideia é permitir que usuários capturem suas expressões enquanto jogam, criando um banco de dados
+                    que pode ser utilizado para treinar modelos de aprendizado de máquina. 
+                </p>
+                <h4 class="mb-4">🏁 Foco do Projeto</h4>
+                <p class="fs-5 text-justify">
+                    O foco deste projeto é a utilização de <strong>leitura facial</strong> para identificar 
+                    sentimentos e expressões de pessoas enquanto jogam jogos digitais, e com isso será 
+                    criada uma ferramenta que facilite a criação de <strong>datasets</strong> que armazenam 
+                    imagens classificadas em sentimentos e emoções capturadas pela webcam do computador.
+                </p>
+                <p class="fs-5 text-justify">
+                    Existem diversos trabalhos que realizam esse tipo de captura de emoções, porém, os jogos
+                    são comumente criados pelos autores dos projetos, Enquanto o nosso projeto visa capturar expressões 
+                    em qualquer jogo, filme, ou forma de entretenimento em que o usuário permanessa visível na <b>webcam</b>.
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+    <hr class="my-4">
+    <div class="container py-4">
+        <div class="row">
+            <h4>👥 Integrantes</h4>
+            <br>
+            <br>
+            <br>
+            <div class="col-md-4 text-center">
+                <img src="{{ url_for('static', filename='media/AlanProfilePhoto.jpg') }}" alt="Alan Daiki Suga" class="img-fluid rounded-circle mb-2" style="width: 150px; height: 150px; object-fit: cover;">
+                <p>Alan Daiki Suga</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <img src="{{ url_for('static', filename='media/GustavoProfilePhoto.png') }}" alt="Gustavo Gomes Barbosa" class="img-fluid rounded-circle mb-2" style="width: 150px; height: 150px; object-fit: cover;">
+                <p>Gustavo Gomes Barbosa</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <img src="{{ url_for('static', filename='media/PedroProfilePhoto.jpg') }}" alt="Pedro Munhoz Rosin" class="img-fluid rounded-circle mb-2" style="width: 150px; height: 150px; object-fit: cover;">
+                <p>Pedro Munhoz Rosin</p>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-4">
+
+    <div class="container py-4">
+        <div class="row">
+            <h4>🗣️ Orientador</h4>
+            <br>
+            <br>
+            <br>
+            <div class="col-md-4 text-center">
+                <img src="{{ url_for('static', filename='media/FagnerProfilePhoto.jpg') }}" alt="Prof. Dr. Fagner de Assis Moura Pimentel" class="img-fluid rounded-circle mb-2" style="width: 150px; height: 150px; object-fit: cover;">
+                <p>Prof. Dr. Fagner de Assis Moura Pimentel</p>
+            </div>
+        </div>
+</div>
+{% endblock %}

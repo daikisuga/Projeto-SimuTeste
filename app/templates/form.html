@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Adicionar Documentação{% endblock %}
+
+{% block content %}
+<h2>➕ Adicionar Novo Tópico</h2>
+<form action="/upload" method="POST" enctype="multipart/form-data" class="mt-4">
+
+    <div class="mb-3">
+        <label class="form-label">Título</label>
+        <input type="text" name="titulo" class="form-control" required>
+    </div>
+    
+    <div class="form-group">
+    <label for="criador">Seu nome</label>
+    <input type="text" name="criador" class="form-control" required>
+    </div>
+    
+    <div class="mb-3">
+        <label class="form-label">Descrição</label>
+        <textarea name="descricao" rows="8" class="form-control" required></textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Upload de vídeo (opcional)</label>
+        <input type="file" name="video" accept="video/*" class="form-control">
+    </div>
+
+    <button type="submit" class="btn btn-success">💾 Salvar</button>
+    <a href="/" class="btn btn-secondary">← Voltar</a>
+</form>
+{% endblock %}

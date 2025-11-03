@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Webcam - Captura de Emoções{% endblock %}
+
+{% block content %}
+<h2>🎥 Captura de Emoções via Webcam</h2>
+<div id="webcam-container">
+    <video id="webcam" autoplay playsinline width="480" height="360" style="border: 2px solid #ccc; border-radius: 8px;"></video>
+    <canvas id="canvas" width="480" height="360" style="display:none;"></canvas>
+    <div id="emotion-result" style="margin-top:20px;"></div>
+    <button id="start-btn" class="btn btn-primary">Iniciar Captura</button>
+    <button id="stop-btn" class="btn btn-danger" style="display:none;">Parar</button>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.9.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/face-api.js"></script>
+<script>
+let capturing = false;
+let intervalId;
+const video = document.getElementById('webcam');
+const canvas = document.getElementById('canvas');
+const startBtn = document.getElementById('start-btn');
+const stopBtn = document.getElementById('stop-btn');
+const emotionResult = document.getElementById('emotion-result');
+
+async function setupWebcam() {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+    video.srcObject = stream;
+}
+
+startBtn.onclick = async function() {
+    capturing = true;
+    startBtn.style.display = 'none';
+    stopBtn.style.display = 'inline-block';
+    emotionResult.innerHTML = 'Capturando emoções...';
+    await faceapi.nets.tinyFaceDetector.loadFromUri('/static/models');
+    await faceapi.nets.faceExpressionNet.loadFromUri('/static/models');
+    intervalId = setInterval(async () => {
+        canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+        const detections = await faceapi.detectAllFaces(canvas, new faceapi.TinyFaceDetectorOptions()).withFaceExpressions();
+        if (detections.length > 0) {
+            const emotions = detections[0].expressions;
+            const sorted = Object.entries(emotions).sort((a,b) => b[1]-a[1]);
+            emotionResult.innerHTML = `Emoção detectada: <b>${sorted[0][0]}</b> (${(sorted[0][1]*100).toFixed(1)}%)`;
+            // Aqui você pode enviar para o backend via fetch/AJAX se quiser salvar o dataset
+        } else {
+            emotionResult.innerHTML = 'Nenhum rosto detectado.';
+        }
+    }, 1000);
+};
+
+stopBtn.onclick = function() {
+    capturing = false;
+    startBtn.style.display = 'inline-block';
+    stopBtn.style.display = 'none';
+    clearInterval(intervalId);
+    emotionResult.innerHTML = 'Captura finalizada.';
+};
+
+setupWebcam();
+</script>
+{% endblock %}
